@@ -1,11 +1,15 @@
 # CHANGELOG
 
+# version 1.0.1
+
+- [x] 71 [docs] `readme.md`: rewrite around real use cases — numbers in Quick start with a step-by-step explanation, identifiers/quoted strings/lists/config lines/expressions, explicit build-vs-run examples, accurate `or` memoization and parse limits, document `formatFail`, `line`/`column`, `limit`, and `MAX_*`
+- [x] 70 [tests] demo grammar: binary (base64url) — parse `binary` / `binaryValue` / `base64*` into a string
+- [x] 69 [tests] demo grammar: guidValue — parse `8HEXDIG "-" 4HEXDIG "-" 4HEXDIG "-" 4HEXDIG "-" 12HEXDIG` into a string
+- [x] 68 [tests] demo grammar: dateTimeOffsetValue — parse the simplified XML Schema dateTime (date + time + Z/±offset) into `{ year, month, day, hour, minute, second, fractionalSeconds, offset }`
+- [x] 67 [tests] demo grammar: dayTimeDuration — parse `duration` / `durationValue` (ABNF approximation) into `{ sign, days, hours, minutes, seconds }`
+
 # version 1.0.0
 
-- [ ] 70 [tests] demo grammar: binary (base64url) — parse `binary` / `binaryValue` / `base64*` into a string
-- [ ] 69 [tests] demo grammar: guidValue — parse `8HEXDIG "-" 4HEXDIG "-" 4HEXDIG "-" 4HEXDIG "-" 12HEXDIG` into a string
-- [ ] 68 [tests] demo grammar: dateTimeOffsetValue — parse the simplified XML Schema dateTime (date + time + Z/±offset) into `{ year, month, day, hour, minute, second, fractionalSeconds, offset }`
-- [ ] 67 [tests] demo grammar: dayTimeDuration — parse `duration` / `durationValue` (ABNF approximation) into `{ sign, days, hours, minutes, seconds }`
 - [x] 66 [docs] `readme.md` documents only one combinator and links to unshipped `pckg.test/test/demo*.spec.ts` — write a full API reference (signature, value shape, one example per combinator) and note ESM-only + `rep0`→`[]` semantics
 - [x] 65 [feature] Structured diagnostics: `Fail` with `line`/`column` and a `formatFail(fail, input)` renderer (excerpt + caret); keep `{ pos, expected[] }` backward-compatible
 - [x] 64 [bug] `optional`/`rep0`/`or` discard inner failures — keep a furthest-failure accumulator so errors point at the real position instead of degrading to `end of input`
