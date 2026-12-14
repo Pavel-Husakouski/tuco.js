@@ -1,6 +1,6 @@
 {
   "name": "tuco workspace",
-  "version": "1.0.0-rc3",
+  "version": "1.0.0",
   "private": true,
   "description": "Workspace for tuco library and its test packages",
   "workspaces": [
@@ -12,6 +12,7 @@
     "test:core": "npm run test -w pckg.core",
     "test:test": "npm run build && npm run test -w pckg.test",
     "test": "npm run build && npm run --workspaces test",
+    "bench": "npm run build -w pckg.core && tsx pckg.test/bench/run.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
