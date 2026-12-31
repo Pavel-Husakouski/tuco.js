@@ -78,6 +78,7 @@ type Result<T> = Success<T> | Fail;
 interface Parser<T> {
   (input: string | null): Result<T>;
   map<U>(projection: (value: T) => U): Parser<U>;
+  named(name: string): Parser<T>;
 }
 
 type Combinator = string | Parser<unknown>;
@@ -101,6 +102,22 @@ keyValue("keyvalue rest");
 ```
 
 Here `all` produces `["key", "value"]` and leaves `" rest"` unconsumed; `.map` transforms that array into `"key=value"`. The failure, if any, would pass through `.map` unchanged.
+
+### Naming parsers for debugging
+
+Use `.named(name)` to give a parser a function name you can inspect in a debugger.
+Each call returns a new parser with its own name. Parsed values and failure diagnostics stay the same.
+
+```ts
+import { charIs } from "@beeff/tuco";
+
+const underscore = charIs("_").named("underscore");
+const trail = underscore.named("trail");
+
+underscore.name; // "underscore"
+trail.name; // "trail"
+trail("_x"); // { value: "_", rest: "x" }
+```
 
 ### Reading a grammar
 

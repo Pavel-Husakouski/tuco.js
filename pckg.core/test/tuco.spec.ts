@@ -32,6 +32,35 @@ function thrown(fn: Function) {
   }
 }
 
+describe("named", function () {
+  it("gives aliases independent function names", function () {
+    const underscore = charIs("_").named("underscore");
+    const trail = underscore.named("trail");
+    const placeholder = underscore.named("placeholder");
+    const result = [underscore.name, trail.name, placeholder.name];
+
+    match(result).with(["underscore", "trail", "placeholder"]);
+  });
+
+  it("preserves the mapped value and remaining input", function () {
+    const parser: Parser<number> = charIs("_")
+      .map(function (value) {
+        return value.length;
+      })
+      .named("length");
+    const result = parser("_tail");
+
+    match(result).with({ value: 1, rest: "tail" });
+  });
+
+  it("leaves failure diagnostics unchanged inside a sequence", function () {
+    const parser = all("a", charIs("_").named("underscore"));
+    const result = parser("ax");
+
+    match(result).with({ failed: true, pos: 1, expected: ['"_"'] });
+  });
+});
+
 describe("map", function () {
   it("map not null", function () {
     const parser = all(word("first"), word("second"), word("third")).map(
@@ -901,6 +930,14 @@ describe("argument validation", function () {
         (charMeets as any)("not a fn");
       }),
     ).with(instanceOf(Error, { message: re(/accepts predicate/) }));
+  });
+
+  it("named rejects a non-string name", function () {
+    match(
+      thrown(function () {
+        (anyChar() as any).named(42);
+      }),
+    ).with(instanceOf(Error, { message: re(/string/) }));
   });
 
   it("map rejects a non-function projection", function () {
