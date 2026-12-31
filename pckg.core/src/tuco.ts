@@ -19,6 +19,7 @@ export type Result<T> = Success<T> | Fail;
 export interface Parser<T> {
   (input: string | null): Result<T>;
   map<U>(projection: (value: T) => U): Parser<U>;
+  named(name: string): Parser<T>;
 }
 export type Combinator = string | Parser<unknown>;
 
@@ -175,6 +176,20 @@ function __expose<T>(parser: (cursor: Cursor) => any): Parser<T> {
   Object.defineProperty(exposed, "map", {
     value: function <U>(projection: (value: T) => U): Parser<U> {
       return __expose<U>(__map(parser, projection));
+    },
+    enumerable: false,
+    writable: true,
+    configurable: true,
+  });
+
+  Object.defineProperty(exposed, "named", {
+    value: function (name: string): Parser<T> {
+      __expect(__isString(name), "`named` accepts a string");
+
+      // Reuse the same parser without adding another step to each parse.
+      const alias = __expose<T>(parser);
+      Object.defineProperty(alias, "name", { value: name });
+      return alias;
     },
     enumerable: false,
     writable: true,

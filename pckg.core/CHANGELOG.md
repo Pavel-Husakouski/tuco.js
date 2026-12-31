@@ -1,5 +1,7 @@
 # CHANGELOG
 
+- [x] 72 [feature] `parser.named(name)` creates a named alias for debugging and leaves the original parser unchanged.
+
 # version 1.0.1
 
 - [x] 71 [docs] `readme.md`: rewrite around real use cases — numbers in Quick start with a step-by-step explanation, identifiers/quoted strings/lists/config lines/expressions, explicit build-vs-run examples, accurate `or` memoization and parse limits, document `formatFail`, `line`/`column`, `limit`, and `MAX_*`
