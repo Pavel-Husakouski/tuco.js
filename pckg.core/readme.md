@@ -77,6 +77,7 @@ type Result<T> = Success<T> | Fail;
 
 interface Parser<T> {
   (input: string | null): Result<T>;
+  readonly name: string;
   map<U>(projection: (value: T) => U): Parser<U>;
   named(name: string): Parser<T>;
 }
@@ -106,7 +107,8 @@ Here `all` produces `["key", "value"]` and leaves `" rest"` unconsumed; `.map` t
 ### Naming parsers for debugging
 
 Use `.named(name)` to give a parser a function name you can inspect in a debugger.
-Each call returns a new parser with its own name. Parsed values and failure diagnostics stay the same.
+`name` must be a non-empty string. Each call returns a new parser with its own name. Parsed values and failure diagnostics stay the same.
+The name belongs to that parser instance: it is not carried across `.map()` or combinators that wrap the parser.
 
 ```ts
 import { charIs } from "@beeff/tuco";

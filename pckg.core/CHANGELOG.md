@@ -1,6 +1,6 @@
 # CHANGELOG
 
-- [x] 72 [feature] `parser.named(name)` creates a named alias for debugging and leaves the original parser unchanged.
+- [x] 72 [feature] `parser.named(name)` creates a named alias for debugging (non-empty name; the name is not carried across `.map`/combinators) and leaves the original parser unchanged.
 
 # version 1.0.1
 

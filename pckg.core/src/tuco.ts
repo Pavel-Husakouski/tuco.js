@@ -18,6 +18,7 @@ export type Success<T> = { value: T; rest: string };
 export type Result<T> = Success<T> | Fail;
 export interface Parser<T> {
   (input: string | null): Result<T>;
+  readonly name: string;
   map<U>(projection: (value: T) => U): Parser<U>;
   named(name: string): Parser<T>;
 }
@@ -184,7 +185,10 @@ function __expose<T>(parser: (cursor: Cursor) => any): Parser<T> {
 
   Object.defineProperty(exposed, "named", {
     value: function (name: string): Parser<T> {
-      __expect(__isString(name), "`named` accepts a string");
+      __expect(
+        __isString(name) && name.length > 0,
+        "`named` accepts non-empty string",
+      );
 
       // Reuse the same parser without adding another step to each parse.
       const alias = __expose<T>(parser);

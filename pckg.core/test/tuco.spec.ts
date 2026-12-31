@@ -937,7 +937,15 @@ describe("argument validation", function () {
       thrown(function () {
         (anyChar() as any).named(42);
       }),
-    ).with(instanceOf(Error, { message: re(/string/) }));
+    ).with(instanceOf(Error, { message: re(/non-empty string/) }));
+  });
+
+  it("named rejects an empty name", function () {
+    match(
+      thrown(function () {
+        anyChar().named("");
+      }),
+    ).with(instanceOf(Error, { message: re(/non-empty string/) }));
   });
 
   it("map rejects a non-function projection", function () {
